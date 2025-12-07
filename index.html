@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pranav Singh — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* slate-900 */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent1:linear-gradient(135deg,#7c3aed,#06b6d4);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,0.08), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.06), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:2rem;
+    }
+
+    .container{max-width:1100px;margin:0 auto}
+    header{
+      display:flex;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:2rem
+    }
+    .brand{display:flex;gap:1rem;align-items:center}
+    .logo{
+      width:54px;height:54px;border-radius:12px;background:var(--accent1);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;box-shadow:0 8px 30px rgba(15,23,42,0.6)
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:1rem;font-weight:600}
+    nav a:hover{color:#fff}
+
+    .hero{
+      display:grid;grid-template-columns: 1fr 380px;gap:2rem;align-items:center;margin-bottom:2.5rem
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:16px;padding:1.6rem;box-shadow:0 8px 30px rgba(2,6,23,0.7);backdrop-filter: blur(6px);
+    }
+
+    .intro h1{margin:0;font-size:2rem}
+    .intro p{color:var(--muted);margin-top:.6rem}
+    .cta{display:flex;gap:.8rem;margin-top:1.2rem}
+    .btn{background:var(--accent1);padding:.6rem 1rem;border-radius:10px;color:white;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:.6rem;box-shadow:0 8px 20px rgba(124,58,237,0.18)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    .profile-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .avatar{width:160px;height:160px;border-radius:20px;background:linear-gradient(135deg,#0ea5a8, #7c3aed);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:white;box-shadow:0 8px 40px rgba(12,18,30,0.7);margin-bottom:1rem}
+    .role{color:var(--muted);margin-bottom:.6rem}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .skill{background:var(--glass-2);padding:.8rem;border-radius:12px}
+    .skill h4{margin:0 0 .5rem 0}
+    .bar{height:10px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden}
+    .bar > i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#06b6d4);box-shadow:0 6px 18px rgba(7,10,26,0.6)}
+
+    /* Sections */
+    section{margin-bottom:1.6rem}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+    .edu-item{padding:.8rem;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.02)}
+    .edu-item h4{margin:.2rem 0}
+    .edu-item p{margin:0;color:var(--muted)}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;color:var(--muted)}
+
+    .socials{display:flex;gap:.6rem}
+    .socials a{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border-radius:10px;background:var(--glass);text-decoration:none;color:var(--muted);font-weight:600}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .skills{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+
+    /* small animations */
+    .fade{opacity:0;transform:translateY(8px);animation:fadeIn .7s forwards}
+    .fade.delay{animation-delay:.18s}
+    @keyframes fadeIn{to{opacity:1;transform:none}}
+
+    /* contact form */
+    form .row{display:flex;gap:.8rem}
+    form input, form textarea{width:100%;padding:.8rem;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    form button{margin-top:.6rem}
+
+    .meta{color:var(--muted);font-size:.9rem}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <div style="font-weight:700">Pranav Prakash Singh</div>
+          <div class="meta">Frontend Developer ·Web Designer · Problem Solver</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="grid-template-columns:1fr; text-align:center;">
+        <aside class="card profile-card fade">
+          <img class="avatar" src="profile photo.jpg" alt="Profile Photo" />
+          <div style="font-weight:700; margin-top:1rem;">Pranav Prakash Singh</div>
+          <div class="role">Frontend Developer</div>
+          <div class="meta">Guagrat, India • Open to work</div>
+
+          <div style="margin-top:1rem;width:100%">
+            <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
+              <a class="socials" href="mailto:pranav.singh1616@example.com">📩 Email</a>
+              <a class="socials" href="https://github.com/pranavsingh0101" target="_blank">💻 GitHub</a>
+              <a class="socials" href="https://www.linkedin.com/in/pranav-prakash-singh-1b78041aa?originalSubdomain=in" target="_blank">💼 LinkedIn</a>
+              <a class="socials" href="https://instagram.com/pranav_singh_1616" target="_blank">📷 Instagram</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="card intro fade" style="margin-top:2rem;">
+          <h1>Hello — I'm <span style="background:linear-gradient(90deg,#fff,rgba(255,255,255,0.9));-webkit-background-clip:text;background-clip:text;color:transparent;">PRANAV</span></h1>
+          <p>I create a, web page. solve the Problem .</p>
+          <div class="cta">
+            <a class="btn" href="#contact">Hire Me →</a>
+            <a class="btn secondary" href="#education">Resume</a>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="education" class="card fade">
+        <h3 style="margin-top:0">Education</h3>
+        <div class="grid-2" style="margin-top:1rem">
+            <div class="edu-item">
+            <h4>Schooling:-Navoday Vidalaya Samati</h4>
+            <p>Jawahar Navodaya Vidalaya , Sheohar</p>
+            <p class="meta"> 6-12</p>
+          </div>
+          <div class="edu-item">
+            <h4>Bachelor of Technology — Computer Science</h4>
+            <p>Parul University • Pursuing</p>
+            <p class="meta">Relevant: HTML,CSS &amp; C</p>
+          </div>
+          <div class="edu-item">
+            <h4>Global Cartificartion Course</h4>
+            <p>Html & Css</p>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="Skills" class="card fade">
+        <h3 style="margin-top:0">Skills</h3>
+        <div class="grid-2" style="margin-top:1rem">
+            <div class="edu-item">
+            <h4>HTML</h4>
+          </div>
+           <div class="edu-item">
+            <h4>CSS</h4>
+          </div>
+           <div class="edu-item">
+            <h4>C</h4>
+          </div>
+        </div>
+        </section>
+
+      <section class="card fade">
+        <h3 style="margin-top:0">Selected Projects</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem">
+          <a class="edu-item" href="#" style="text-decoration:none;color:inherit">
+            <h4>Project One</h4>
+            <p class="meta">JNV,SHEOHAR web page</p>
+          </a>
+          <a class="edu-item" href="#" style="text-decoration:none;color:inherit">
+            <h4>Project Two</h4>
+            <p class="meta">Social Media Web PAge</p>
+          </a>
+          <a class="edu-item" href="#" style="text-decoration:none;color:inherit">
+            <h4>Project Three</h4>
+            <p class="meta">Gujarat Tourism</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" class="card fade">
+        <h3>Contact</h3>
+        <p class="meta">Want to work together or just say hi? Drop a message — I usually reply within a few days.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 380px;gap:1rem;margin-top:1rem">
+          <div>
+            <form action="mailto:youremail@example.com" method="post" enctype="text/plain">
+              <div class="row">
+                <input type="text" name="name" placeholder="Your name" required>
+                <input type="email" name="email" placeholder="Your email" required>
+              </div>
+              <textarea name="message" rows="6" placeholder="Message..." required style="margin-top:.8rem"></textarea>
+              <button class="btn" type="submit">Send message</button>
+            </form>
+
+            <div style="margin-top:1rem" class="meta">Email: <a href="mailto:pranav.singh1616@gmailcom">pranav.singh1616@gmail.com</a> · GitHub: <a href="https://github.com/pranavsingh0101">pranavsingh0101</a></div>
+          </div>
+
+          <div class="edu-item">
+            <h4>Connect</h4>
+            <p class="meta" style="margin-bottom:.6rem">LinkedIn, Instagram, GitHub</p>
+            <div style="display:flex;flex-direction:column;gap:.6rem">
+              <a class="socials" href="https://www.linkedin.com/in/pranav-prakash-singh-1b78041aa?originalSubdomain=in" target="_blank">💼 LinkedIn</a>
+              <a class="socials" href="https://instagram.com/pranav_singh_1616" target="_blank">📷 Instagram</a>
+              <a class="socials" href="https://github.com/pranavsingh0101" target="_blank">💻 GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> PRANAV SINGH</div>
+      <div class="meta">All Right Reserved</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const t = document.querySelector(this.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+  </script>
+</body>
+</html>
